@@ -62,6 +62,7 @@ prosperity-quant-terminal/
 │
 └── logs/                       # 📁 Directory where custom_bt.py saves execution results
     └── local_engine.log
+```
 <<<<<<< HEAD
 🛠️ Installation & Setup
 Prerequisites
