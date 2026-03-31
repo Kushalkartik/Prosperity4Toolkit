@@ -1,0 +1,21 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Data and Logs (Keep the repo lightweight)
+data/*
+logs/*
+backtests/*
+*.log
+*.zip
+*.csv
+*.json
+
+# OS generated files
+.DS_Store
