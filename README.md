@@ -63,8 +63,8 @@ prosperity-quant-terminal/
 └── logs/                       # 📁 Directory where custom_bt.py saves execution results
     └── local_engine.log
 ```
-<<<<<<< HEAD
-🛠️ Installation & Setup
+
+## 🛠️ Installation & Setup
 Prerequisites
 Python 3.9, 3.10, or 3.11 installed.
 
@@ -84,7 +84,7 @@ Bash
 streamlit run app.py
 A browser window will automatically open to http://localhost:8501.
 
-🕹️ Operating the Terminal
+### 🕹️ Operating the Terminal
 The terminal supports two completely distinct modes of operation depending on what stage of testing you are in.
 
 Mode 1: Visualizing Official Platform Logs (Sandbox/Submissions)
