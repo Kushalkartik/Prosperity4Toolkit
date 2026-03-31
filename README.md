@@ -1,47 +1,48 @@
-📈 Prosperity Universal Quant Terminal
-An advanced, high-frequency algorithmic trading visualizer and local backtesting suite built specifically for the IMC Prosperity 4 challenge.
+# 📈 Prosperity Universal Quant Terminal
 
-Unlike standard backtesters that only output a final P&L graph, this terminal acts as a Microstructure X-Ray Machine. It allows quants to visualize fractional slippage, shadow order books, and background market-maker interactions tick-by-tick.
+An advanced, high-frequency algorithmic trading visualizer and local backtesting suite built specifically for the **IMC Prosperity 4** challenge. 
 
-📑 Table of Contents
-Core Features
+Unlike standard backtesters that only output a final P&L graph, this terminal acts as a **Microstructure X-Ray Machine**. It allows quants to visualize fractional slippage, shadow order books, and background market-maker interactions tick-by-tick.
 
-Repository Architecture
+---
 
-Installation & Setup
+## 📑 Table of Contents
+1. [Core Features](#-core-features)
+2. [Repository Architecture](#-repository-architecture)
+3. [Installation & Setup](#-installation--setup)
+4. [Operating the Terminal](#-operating-the-terminal)
+5. [The Shadow Book Protocol (Bot Formatting)](#-the-shadow-book-protocol-bot-formatting)
+6. [Assumptions & Strict Formatting Rules](#-assumptions--strict-formatting-rules)
 
-Operating the Terminal
+---
 
-The Shadow Book Protocol (Bot Formatting)
+## ✨ Core Features
 
-Assumptions & Strict Formatting Rules
+### 🔍 1. Interactive L3 Order Book DOM
+A frame-by-frame Depth of Market (DOM) visualizer that accurately maps the market spread and liquidity depth for any specific millisecond. Use the built-in **◀ Prev Tick** and **Next Tick ▶** stepper to walk through massive volatility spikes frame-by-frame.
 
-✨ Core Features
-🔍 1. Interactive L3 Order Book DOM
-A frame-by-frame Depth of Market (DOM) visualizer that accurately maps the market spread and liquidity depth for any specific millisecond. Use the built-in ◀ Prev Tick and Next Tick ▶ stepper to walk through massive volatility spikes frame-by-frame.
+### 👻 2. Shadow Book Telemetry
+This terminal bridges the gap between what your bot *wanted* to do and what *actually* happened. By embedding a specific telemetry print statement in your bot, the terminal extracts your unexecuted limit orders and overlays them onto the DOM as **hologram (hatched) bars**. Instantly see if your pricing logic is correct but your queue position is too deep.
 
-👻 2. Shadow Book Telemetry
-This terminal bridges the gap between what your bot wanted to do and what actually happened. By embedding a specific telemetry print statement in your bot, the terminal extracts your unexecuted limit orders and overlays them onto the DOM as hologram (hatched) bars. Instantly see if your pricing logic is correct but your queue position is too deep.
-
-⚡ 3. Granular Execution Tracking
+### ⚡ 3. Granular Execution Tracking
 The DOM separates executions into three distinct visual categories so you can analyze liquidity flow:
+* **🟢 Neon Green Tags:** Your bot successfully bought liquidity.
+* **🔴 Neon Red Tags:** Your bot successfully sold liquidity.
+* **⚙️ Gray Market Tags:** Background trades between anonymous market participants (e.g., Rhianna trading with Valentina). Use this to map competitor flow and front-run sloppy trades.
 
-🟢 Neon Green Tags: Your bot successfully bought liquidity.
+### 🧮 4. Custom Indicator Sandbox
+Test new mathematical theories on the fly. The terminal includes a UI code box where you can write raw Python logic (e.g., `result = df['close'].rolling(20).mean()`) and instantly compile it as a TradingView-style overlay or bottom pane without restarting the server.
 
-🔴 Neon Red Tags: Your bot successfully sold liquidity.
+### 🚀 5. Universal Log Parser
+A highly aggressive regex parsing engine that accepts both local C++ engine logs and official AWS Sandbox `.log`, `.json`, or `.zip` files. It strips out master JSON wrappers, escaped quotes, and anomalies to guarantee a clean data feed.
 
-⚙️ Gray Market Tags: Background trades between anonymous market participants (e.g., Rhianna trading with Valentina). Use this to map competitor flow and front-run sloppy trades.
+---
 
-🧮 4. Custom Indicator Sandbox
-Test new mathematical theories on the fly. The terminal includes a UI code box where you can write raw Python logic (e.g., result = df['close'].rolling(20).mean()) and instantly compile it as a TradingView-style overlay or bottom pane without restarting the server.
+## 🏗️ Repository Architecture
 
-🚀 5. Universal Log Parser
-A highly aggressive regex parsing engine that accepts both local C++ engine logs and official AWS Sandbox .log, .json, or .zip files. It strips out master JSON wrappers, escaped quotes, and anomalies to guarantee a clean data feed.
-
-🏗️ Repository Architecture
 To ensure the local engine and parser run smoothly, your local directory must strictly follow this structure:
 
-Plaintext
+```text
 prosperity-quant-terminal/
 │
 ├── app.py                      # Main Streamlit Dashboard Application
@@ -76,8 +77,6 @@ Install the required packages using pip:
 
 Bash
 pip install -r requirements.txt
-(Required packages: streamlit, pandas, numpy, plotly, streamlit-lightweight-charts)
-
 Step 3: Launch the Terminal
 Bash
 streamlit run app.py
